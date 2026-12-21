@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MetaDrive 元数据驱动的多租户管理平台 — 在线文档中心">
+  <title>MetaDrive 文档中心</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // ★ 部署前必填：管理后台的实际地址（结尾带 /），例如 https://platform.example.com/
+    // 留空则文档站不显示「管理后台」入口，适合只对外发布文档、后台不公开的场景。
+    window.DOC_CONFIG = { adminUrl: '' };
+  </script>
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+      </button>
+      <a class="brand" href="#/">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">MetaDrive <small>文档</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#/" class="nav-link" data-nav="home">首页</a>
+        <a href="#/intro" class="nav-link" data-nav="guide">指南</a>
+        <a href="#/modules" class="nav-link" data-nav="modules">业务模块</a>
+        <a href="/" class="nav-link" data-admin-link target="_blank">管理后台</a>
+      </nav>
+      <div class="nav-right">
+        <button class="search-trigger" id="search-trigger">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <span>搜索文档</span>
+          <kbd>/</kbd>
+        </button>
+        <a class="icon-link" href="https://gitee.com/qingjiawen/meta-drive" target="_blank" title="Gitee 仓库">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.87c-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.83c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.8-4.58 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.05 10.05 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-mask" id="sidebar-mask"></div>
+
+  <!-- 左侧菜单 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-scroll">
+      <p class="sidebar-title">文档导航</p>
+      <div id="sidebar-menu"></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="sidebar-version">v1.0.0 · 2026</div>
+    </div>
+  </aside>
+
+  <!-- 主体 -->
+  <main class="main" id="main">
+    <!-- 首页 -->
+    <div class="home" id="home">
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-inner">
+          <div class="hero-badge">元数据驱动 · 多租户 · 全栈解决方案</div>
+          <h1 class="hero-title">MetaDrive</h1>
+          <p class="hero-subtitle">元数据驱动的多租户管理平台<br>从本地运行到生产部署，一份文档完整覆盖</p>
+          <div class="hero-actions">
+            <a href="#/intro" class="btn btn-primary">快速开始 <span>→</span></a>
+            <a href="#/modules" class="btn btn-outline">浏览业务模块</a>
+          </div>
+          <div class="hero-meta">
+            <span>Java 21 · Spring Boot 3.3</span>
+            <span class="dot">·</span>
+            <span>12 篇文档</span>
+            <span class="dot">·</span>
+            <span>开源仓库</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="section-label">平台能力</div>
+        <h2 class="section-title">一套底座，承载四类业务</h2>
+        <div class="feature-grid">
+          <a class="feature-card" href="#/architecture">
+            <span class="feature-icon blue">▦</span>
+            <h3>平台架构</h3>
+            <p>租户隔离、元数据驱动、代码生成与按钮级权限的完整闭环。</p>
+          </a>
+          <a class="feature-card" href="#/portal">
+            <span class="feature-icon purple">◈</span>
+            <h3>门户内容</h3>
+            <p>多站点、栏目文章、文件反馈与首页模块自由编排。</p>
+          </a>
+          <a class="feature-card" href="#/survey">
+            <span class="feature-icon green">◉</span>
+            <h3>调研投票</h3>
+            <p>多种题型、严格校验与五种结果可视化展示形式。</p>
+          </a>
+          <a class="feature-card" href="#/rent">
+            <span class="feature-icon orange">✎</span>
+            <h3>租房签约</h3>
+            <p>在线合同、手写签名、家电留底与 Word / PDF 导出。</p>
+          </a>
+          <a class="feature-card" href="#/exam">
+            <span class="feature-icon cyan">✓</span>
+            <h3>在线考试</h3>
+            <p>题库、组卷、阅卷与成绩管理，支持移动端作答。</p>
+          </a>
+          <a class="feature-card" href="#/stress">
+            <span class="feature-icon red">⌁</span>
+            <h3>并发压测</h3>
+            <p>2000 并发实测零失败，附完整调优与部署建议。</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="quick-start">
+        <div class="quick-card">
+          <div class="quick-icon">⚡</div>
+          <div>
+            <h3>三步启动本地环境</h3>
+            <p>JDK 21 + Maven，一条命令启动，无需外部数据库依赖。</p>
+          </div>
+          <a href="#/local-run" class="quick-link">查看文档 →</a>
+        </div>
+        <div class="quick-card">
+          <div class="quick-icon">☁</div>
+          <div>
+            <h3>部署到正式环境</h3>
+            <p>MySQL + Redis 多实例、Nginx 反代、HTTPS 与上线检查清单。</p>
+          </div>
+          <a href="#/deploy" class="quick-link">查看文档 →</a>
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <span>MetaDrive 文档中心</span>
+        <span class="dot">·</span>
+        <a href="https://gitee.com/qingjiawen/meta-drive" target="_blank">Gitee 仓库</a>
+        <span class="dot">·</span>
+        <a href="/" data-admin-link target="_blank">进入管理后台</a>
+      </footer>
+    </div>
+
+    <!-- 文档页 -->
+    <div class="doc-page" id="doc-page" hidden>
+      <article class="content" id="content"></article>
+      <aside class="toc" id="toc"></aside>
+      <nav class="page-nav" id="page-nav"></nav>
+    </div>
+  </main>
+
+  <!-- 搜索弹窗 -->
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-panel">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="search-input" placeholder="搜索文档标题、正文内容…" autocomplete="off">
+        <button class="search-close" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-tip">输入关键词搜索 · ↑↓ 选择 · Enter 打开</div>
+    </div>
+  </div>
+
+  <!-- 回到顶部 -->
+  <button class="back-to-top" id="back-to-top" title="回到顶部" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 5l-8 8 1.41 1.41L11 8.83V20h2V8.83l5.59 5.58L20 13l-8-8z"/></svg>
+  </button>
+
+  <script src="assets/content.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
